@@ -669,18 +669,22 @@
     <section>
       <div class="sec-head">
         <h2 class="sec-title">문자 문의 글 바로 만들기</h2>
-        <span class="sec-note">복사해서 바로 전송</span>
+        <span class="sec-note">1가지 선택 · 바로 전송</span>
       </div>
       <div class="card">
-        <div style="font-size:13px; color:var(--ink-muted);">항목을 누르면 아래 문구가 바뀝니다. 문구를 길게 눌러 복사한 뒤 문자로 보내주세요.</div>
+        <div style="font-size:13px; color:var(--ink-muted);">원하는 작업 1가지를 누른 뒤 아래 버튼을 누르면 문구가 복사되고 문자 앱(010-5808-9444)이 열립니다.</div>
         <div class="chip-row" id="chipRow">
-          <button class="chip selected" data-val="화장실·거실 안전손잡이">안전손잡이</button>
-          <button class="chip" data-val="주방후드·욕실 환풍기 교체">후드·환풍기</button>
-          <button class="chip" data-val="방문턱 제거 미장 평탄화">방문턱 제거</button>
-          <button class="chip" data-val="싱크볼·수전·식기건조대">싱크볼·수전</button>
-          <button class="chip" data-val="논슬립·데크·주차시설물">논슬립·시설물</button>
+          <button type="button" class="chip selected" data-val="화장실·거실 안전손잡이">안전손잡이</button>
+          <button type="button" class="chip" data-val="주방후드·욕실 환풍기 교체">후드·환풍기</button>
+          <button type="button" class="chip" data-val="방문턱 제거 미장 평탄화">방문턱 제거</button>
+          <button type="button" class="chip" data-val="싱크볼·수전·식기건조대">싱크볼·수전</button>
+          <button type="button" class="chip" data-val="논슬립·데크·주차시설물">논슬립·시설물</button>
         </div>
-        <div class="preview-box" id="msgPreview" style="user-select:text;-webkit-user-select:text;margin-bottom:0;"></div>
+        <div class="preview-box" id="msgPreview" style="user-select:text;-webkit-user-select:text;"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="sendSmsBtn">010-5808-9444로 문자 바로 보내기</button>
+        </div>
+        <div id="smsNotice" style="display:none; margin-top:8px; font-size:12px; color:var(--accent); font-weight:600; text-align:center;"></div>
       </div>
     </section>
 
@@ -725,10 +729,38 @@
     }
     chips.forEach(c => {
       c.addEventListener('click', () => {
-        c.classList.toggle('selected');
+        chips.forEach(x => x.classList.remove('selected'));
+        c.classList.add('selected');
         updatePreview();
       });
     });
+    const sendSmsBtn = document.getElementById('sendSmsBtn');
+    const smsNotice = document.getElementById('smsNotice');
+    if (sendSmsBtn) {
+      sendSmsBtn.addEventListener('click', async () => {
+        const msg = preview.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(msg);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = msg;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+        } catch (_) {}
+        if (smsNotice) {
+          smsNotice.textContent = '문구가 복사되었어요. 문자 앱(010-5808-9444)을 엽니다.';
+          smsNotice.style.display = 'block';
+        }
+        const sep = /iPad|iPhone|iPod/.test(navigator.userAgent) ? '&' : '?';
+        window.location.href = `sms:01058089444${sep}body=${encodeURIComponent(msg)}`;
+      });
+    }
     updatePreview();
   </script>
 </body>
