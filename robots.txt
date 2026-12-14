@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kokoa123496-ops.github.io/bisang-jipsuri/sitemap.xml
