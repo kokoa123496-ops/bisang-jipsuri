@@ -210,16 +210,29 @@
     /* Case gallery - front and center for humans */
     .case-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 12px;
     }
     .case-card {
+      grid-column: span 2;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
+    }
+    /* 5개처럼 마지막 줄에 2개만 남으면 가운데 정렬 */
+    .case-card:nth-last-child(2):nth-child(3n + 1) {
+      grid-column: 2 / span 2;
+    }
+    @media (max-width: 820px) {
+      .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .case-card,
+      .case-card:nth-last-child(2):nth-child(3n + 1) { grid-column: auto; }
+    }
+    @media (max-width: 520px) {
+      .case-grid { grid-template-columns: 1fr; }
     }
     .case-img-wrap {
       aspect-ratio: 4 / 3;
@@ -567,6 +580,20 @@
             <div class="case-specs">
               <span>• 기존 문틀·문짝은 유지하고 하단 턱만 철거</span>
               <span>• 보수용 몰탈로 바닥 단차 없이 평탄 마감</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-img-wrap">
+            <img src="case-stair-rail.webp" alt="서울 관악구 상가 계단 유리 난간 금속 프레임에 원형 스텐 핸드레일을 경사에 맞춰 설치한 시공 완료 사진" />
+          </div>
+          <div class="case-body">
+            <div class="case-meta">서울 관악구 · 계단 핸드레일</div>
+            <div class="case-title">어르신 동선 맞춘 계단 스텐 핸드레일 설치</div>
+            <div class="case-specs">
+              <span>• 기존 유리 난간 프레임 활용, 철거 없이 원형 파이프 장착</span>
+              <span>• 어르신 손 뻗는 범위 맞춤 배치 · 곡선형 브래킷 고정</span>
             </div>
           </div>
         </article>
