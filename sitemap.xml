@@ -2,9 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bisang-jipsuri.pages.dev/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bisang-jipsuri.pages.dev/case-threshold-mokdong.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://bisang-jipsuri.pages.dev/case-bath-bar-mokdong.webp</image:loc>
     </image:image>
@@ -16,9 +19,6 @@
     </image:image>
     <image:image>
       <image:loc>https://bisang-jipsuri.pages.dev/case-hood-songpa.webp</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://bisang-jipsuri.pages.dev/case-bath-bar-bangbae.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://bisang-jipsuri.pages.dev/case-deck-gwangjin.webp</image:loc>
@@ -74,9 +74,12 @@
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/threshold-floor</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://bisang-jipsuri.pages.dev/case-threshold-mokdong.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://bisang-jipsuri.pages.dev/case-threshold.webp</image:loc>
     </image:image>
