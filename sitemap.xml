@@ -2,9 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bisang-jipsuri.pages.dev/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bisang-jipsuri.pages.dev/case-hood-gwangju.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://bisang-jipsuri.pages.dev/case-threshold-mokdong.webp</image:loc>
     </image:image>
@@ -18,15 +21,12 @@
       <image:loc>https://bisang-jipsuri.pages.dev/case-stair-rail-marble.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://bisang-jipsuri.pages.dev/case-hood-songpa.webp</image:loc>
-    </image:image>
-    <image:image>
       <image:loc>https://bisang-jipsuri.pages.dev/case-deck-gwangjin.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/safety-bar</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -47,7 +47,7 @@
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/stair-rail</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -59,9 +59,12 @@
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/kitchen-hood</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://bisang-jipsuri.pages.dev/case-hood-gwangju.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://bisang-jipsuri.pages.dev/case-hood-songpa.webp</image:loc>
     </image:image>
@@ -74,7 +77,7 @@
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/threshold-floor</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -86,7 +89,7 @@
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/deck-repair</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -95,7 +98,7 @@
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/bollard</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
