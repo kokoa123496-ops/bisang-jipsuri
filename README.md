@@ -33,6 +33,10 @@ node --check assets/site.js
 node --test site/test.mjs
 ```
 
-`index.html`을 브라우저에서 열면 배포 전에 확인할 수 있습니다. 게시된 다음에는 `node site/build.mjs --live`로 운영 사이트와 대조합니다. 이 명령은 공개 페이지를 읽기만 합니다.
+`index.html`을 브라우저에서 열면 배포 전에 확인할 수 있습니다.
+
+## 실제 게시
+
+현재 운영 사이트는 Cloudflare Pages 직접 업로드 방식입니다. GitHub에 푸시한 뒤 [피클의 게시 절차](AGENTS.md)에 따라 `node site/prepare.mjs`로 만든 폴더만 기존 프로젝트에 올리세요. 게시된 다음에는 `node site/build.mjs --live`로 운영 사이트와 대조합니다. 이 명령은 공개 페이지를 읽기만 합니다.
 
 글꼴은 Pretendard Variable을 줄인 Bisang Sans입니다. 포함되지 않은 글자는 기기의 한글 글꼴을 사용합니다. [글꼴 라이선스](assets/Pretendard-LICENSE.txt)

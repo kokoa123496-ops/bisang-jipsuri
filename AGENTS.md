@@ -2,6 +2,8 @@
 
 피클을 비롯한 작업자는 이 문서를 먼저 읽는다. 홈페이지 주소는 https://bisang-jipsuri.pages.dev/ 이고 저장소는 `kokoa123496-ops/bisang-jipsuri`다. `main`은 운영 배포에 사용하는 브랜치다. 작업이 끝났다는 판단은 공개 주소에서 변경을 확인한 뒤에 한다.
 
+Cloudflare Pages 프로젝트는 `bisang-jipsuri`다. **직접 업로드 방식이므로 GitHub에 푸시해도 고객이 보는 화면은 그대로다. 게시 요청이 있으면 아래 Cloudflare 배포까지 진행한다.**
+
 ## 매일 시공 사례를 추가할 때
 
 1. `git status -sb`와 `git remote -v`로 저장소와 작업 상태를 확인한다. 다른 사람이 작업 중인 내용은 보존한다. 깨끗한 작업 폴더에서 `git pull --ff-only origin main`으로 최신 자료를 받는다.
@@ -49,9 +51,28 @@
 
 - 사례 한 건의 일반적인 변경 대상은 새 WebP, `site/cases.json`, `index.html`, 해당 상세 HTML, `sitemap.xml`이다. `git add`는 확인한 파일만 지정한다. `git diff --cached --stat`와 `git diff --cached --check`로 검사한다. 사진과 생성 파일을 같은 커밋에 담는다. 커밋 제목은 실제 지역과 작업이 드러나게 쓴다.
 - 공개 저장소다. 임시 사진, 대화 전문, 개인 계정, 토큰, 쿠키, 설정 비밀, 로그, 백업 폴더를 커밋하지 않는다. 작업 중간 자료는 저장소 바깥에 둔다.
-- 운영 게시가 승인된 작업은 `git push origin main`으로 올린다. 푸시 후 수 분이 지나도 운영 주소가 바뀌지 않으면 Cloudflare Pages의 `bisang-jipsuri` 프로젝트에서 운영 브랜치, 연결된 저장소와 해당 커밋의 배포 기록을 확인한다. 운영 경로를 임의로 바꾸거나 새 프로젝트를 만들지 않는다.
-- 게시 오류가 생기면 먼저 원인과 영향을 확인한다. 복구가 승인되면 해당 커밋만 `git revert`로 되돌리고 검증한 뒤 일반 푸시한다. 기존 커밋을 지우지 않는다.
+- 운영 게시가 승인된 작업은 `git push origin main`으로 올린다. `git status -sb`가 깨끗하고 `git rev-parse HEAD`와 `git ls-remote origin refs/heads/main`의 커밋이 같은지 확인한 뒤 아래 절차로 업로드한다.
+- 게시 오류가 생기면 먼저 원인과 영향을 확인한다. 복구가 승인되면 Cloudflare Pages의 직전 정상 운영 배포로 복구하고 GitHub도 해당 커밋만 `git revert`로 되돌려 동기화한다. 기존 커밋을 지우지 않는다.
 - 홈페이지와 네이버 블로그 주소, 대표 번호, 상호, 사업자 정보, 기존 분야 경로, 검색 소유권 확인 파일 및 메타 태그를 보존한다. Search Console 제출, 광고 설정 변경, 외부 메시지 전송은 게시와 별개다.
+
+## Cloudflare에 실제로 게시하는 순서
+
+1. 기존 소유자 계정의 공식 Wrangler CLI를 사용한다. 아래는 PowerShell 예시다. 다른 환경에서는 같은 값으로 실행한다. 인증이 만료된 경우에만 소유자가 공식 로그인 화면에서 직접 승인한다. 저장소나 채팅에 토큰을 남기지 않는다.
+2. `npx wrangler@4 pages project list`에서 `bisang-jipsuri.pages.dev`와 `bisang-jipsuri`가 일치하는지 확인한다. `npx wrangler@4 pages deployment list --project-name=bisang-jipsuri --environment=production`으로 직전 운영 버전과 브랜치를 확인한다. 대상이 안 보이면 계정을 확인하고 새 프로젝트 생성은 취소한다.
+3. 다음 명령으로 고객용 파일만 `_work/pages-...`에 모은다. 매번 새로 생성된 폴더를 사용한다. 작업 폴더 전체나 `site`, `_work` 전체는 올리지 않는다.
+
+```powershell
+$folder = node site/prepare.mjs
+if ($LASTEXITCODE -ne 0 -or $folder -notmatch '^_work/pages-[a-zA-Z0-9]+$') { throw '배포 폴더 생성 실패' }
+$sha = git rev-parse HEAD
+if ($LASTEXITCODE -ne 0 -or $sha -notmatch '^[a-f0-9]{40}$') { throw '커밋 확인 실패' }
+npx wrangler@4 pages deploy $folder --project-name=bisang-jipsuri --branch=main --commit-hash=$sha
+if ($LASTEXITCODE -ne 0) { throw 'Cloudflare 업로드 실패' }
+node site/build.mjs --live
+```
+
+4. 운영 반영까지 잠시 걸릴 수 있다. 대조가 실패하면 잠시 뒤 `node site/build.mjs --live`만 다시 실행한다. 계속 다르면 배포 내역, 응답 제목, 사진 내용과 파일 형식부터 확인한다. 이 사이트는 없는 파일을 요청해도 홈페이지 HTML이 반환될 수 있어 HTTP 200만으로 성공을 판단할 수 없다.
+5. 새 사례의 실제 주소는 `https://bisang-jipsuri.pages.dev/분야#아이디`다. 브라우저에서 해당 사진, 글, 연락처를 확인한다. GitHub만 반영됐거나 Cloudflare 인증이 필요한 경우에는 무엇이 남았는지 정확히 설명한다.
 
 ## 새로운 종류의 작업
 
