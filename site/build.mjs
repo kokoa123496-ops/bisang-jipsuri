@@ -72,8 +72,9 @@ for (const [path, {text}] of generated) {
 }
 for (const [file,text] of Object.entries(search)) generated.set('/'+file,{file,text:text+'\n'});
 
-// 수집한 모든 사례와 링크를 검사한 뒤 생성 파일만 갱신한다.
-for (const {file,text} of generated.values()) {
+// 오류 화면은 사이트맵과 정상 URL 목록에 넣지 않는다.
+const missingPage = {file:'404.html', text:page.notFound()};
+for (const {file,text} of [...generated.values(),missingPage]) {
   if (mode) assert(read(file) === text,file+'이 원본과 다릅니다. node site/build.mjs로 갱신하세요.');
   else writeFileSync(new URL(file,root),text);
 }
@@ -88,12 +89,20 @@ if (mode === '--live') {
     return res;
   };
   for (const [path, {file,text,ids}] of generated) {
-    const actual = (await (await get(path)).text()).replaceAll('\r\n','\n');
+    const response = await get(path);
+    assert.equal(response.status,200,path);
+    assert(!response.redirected,'대표 URL이 다른 주소로 이동합니다. '+path);
+    if (file === 'sitemap.xml') assert.match(response.headers.get('content-type') || '',/^(application|text)\/xml\b/i);
+    const actual = (await response.text()).replaceAll('\r\n','\n');
     if (ids) {
-      for (const pattern of [/<title>.*?<\/title>/,/<main[\s\S]*?<\/main>/,/<script type="application\/ld\+json">[\s\S]*?<\/script>/])
+      for (const pattern of [/<title>.*?<\/title>/,/<link rel="canonical"[^>]*>/,/<meta name="robots"[^>]*>/,/<main[\s\S]*?<\/main>/,/<script type="application\/ld\+json">[\s\S]*?<\/script>/])
         same(actual.match(pattern)?.[0],text.match(pattern)[0],file);
     } else same(actual.trim(),text.trim(),file);
   }
+  const missing = await fetch(new URL('/bisang-jipsuri-missing-page-check',company.home),
+    {redirect:'manual',signal:AbortSignal.timeout(15000)});
+  assert.equal(missing.status,404,'없는 주소는 HTTP 404를 반환해야 합니다.');
+  assert.match(await missing.text(),/<meta name="robots" content="noindex">/);
   for (const file of ['assets/site.css','assets/site.js','assets/mark.svg','assets/bisang.woff2',...checks,cases[0].file]) {
     const remote = Buffer.from(await (await get('/'+file)).arrayBuffer());
     assert(remote.equals(readFileSync(new URL(file,root))), '운영 파일 불일치 '+file);

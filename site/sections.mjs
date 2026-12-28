@@ -25,6 +25,33 @@ export function header() {
 </div></header>`;
 }
 
+// 없는 주소가 여러 단계로 되어 있어도 로고와 스타일이 정상적으로 열린다.
+export function notFound() {
+  return `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>페이지를 찾을 수 없습니다 | ${co.name}</title>
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="wrap head"><a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="42" height="42">${co.name}</a></header>
+<main class="hero detail">
+  <div class="intro wrap block">
+    <span class="place">404</span>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소를 확인하거나 아래에서 시공 사례를 찾아보세요.</p>
+    <div class="actions"><a class="btn primary" href="/">홈으로</a><a class="btn line" href="/#cases">시공 사례 보기</a></div>
+  </div>
+</main>
+</body>
+</html>
+`;
+}
+
 export const featured = ['sink-bowl-mapo','bath-bar-mokdong','hood-songpa','stair-rail-marble','deck-gwangjin'].map(id => cases.find(p => p.id === id));
 
 function carousel(photos) {
