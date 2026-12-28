@@ -1,0 +1,6 @@
+/site/*
+  X-Robots-Tag: noindex
+/AGENTS.md
+  X-Robots-Tag: noindex
+/README.md
+  X-Robots-Tag: noindex
