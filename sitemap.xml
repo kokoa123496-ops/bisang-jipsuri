@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bisang-jipsuri.pages.dev/</loc>
+    <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-hood-seodaemun.webp</image:loc></image:image>
     <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-hood-pyeongtaek.webp</image:loc></image:image>
     <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-bath-fan-seocho.webp</image:loc></image:image>
     <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-bath-bar-mokdong.webp</image:loc></image:image>
@@ -33,6 +34,7 @@
   </url>
   <url>
     <loc>https://bisang-jipsuri.pages.dev/kitchen-hood</loc>
+    <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-hood-seodaemun.webp</image:loc></image:image>
     <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-hood-pyeongtaek.webp</image:loc></image:image>
     <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-bath-fan-seocho.webp</image:loc></image:image>
     <image:image><image:loc>https://bisang-jipsuri.pages.dev/case-hood-songpa.webp</image:loc></image:image>
