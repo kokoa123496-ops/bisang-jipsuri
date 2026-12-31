@@ -21,7 +21,9 @@ test('사이트맵에는 대표 주소만 포함하고 오류 화면은 검색�
   const read = file => readFileSync(join(root,file),'utf8');
   const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
   assert.deepEqual(urls,[company.home,...services.map(s => company.home + s.slug)]);
-  assert(read('robots.txt').includes('Sitemap: ' + company.home + 'sitemap.xml'));
+  assert.equal(read('sitemap.txt').replaceAll('\r\n','\n'),urls.join('\n')+'\n');
+  const maps = [...read('robots.txt').matchAll(/^Sitemap: (\S+)$/gm)].map(m => m[1]);
+  assert.deepEqual(maps,[company.home+'sitemap.xml',company.home+'sitemap.txt']);
   assert.match(read('index.html'),/href="\/safety-bar"/);
   assert.match(read('404.html'),/<meta name="robots" content="noindex">/);
 });
@@ -59,7 +61,9 @@ test('실제 사례를 별도 사본에 넣어 홈과 상세 페이지 및 사�
   run();
   const prepared = spawnSync(process.execPath,['site/prepare.mjs'],{cwd:dir,encoding:'utf8'});
   assert.equal(prepared.status,0,prepared.stderr);
-  assert.equal(read(join(prepared.stdout.trim(),'404.html')),read('404.html'));
+  for (const file of ['404.html','sitemap.xml','sitemap.txt','robots.txt'])
+    assert.equal(read(join(prepared.stdout.trim(),file)),read(file));
+  const publishedUrls = read('sitemap.txt');
 
   const current = original[0];
   const next = {...current,id:'local-test-only',title:'"A" & <B>'};
@@ -92,4 +96,5 @@ test('실제 사례를 별도 사본에 넣어 홈과 상세 페이지 및 사�
     }
   }
   assert.equal(read('sitemap.xml').split(file).length-1,2);
+  assert.equal(read('sitemap.txt'),publishedUrls,'기존 분야에 사례만 추가하면 페이지 주소는 유지돼야 합니다.');
 });

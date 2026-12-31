@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://bisang-jipsuri.pages.dev/sitemap.xml
+Sitemap: https://bisang-jipsuri.pages.dev/sitemap.txt

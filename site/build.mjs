@@ -93,6 +93,8 @@ if (mode === '--live') {
     assert.equal(response.status,200,path);
     assert(!response.redirected,'대표 URL이 다른 주소로 이동합니다. '+path);
     if (file === 'sitemap.xml') assert.match(response.headers.get('content-type') || '',/^(application|text)\/xml\b/i);
+    if (file === 'sitemap.txt' || file === 'robots.txt')
+      assert.match(response.headers.get('content-type') || '',/^text\/plain\b/i,file);
     const actual = (await response.text()).replaceAll('\r\n','\n');
     if (ids) {
       for (const pattern of [/<title>.*?<\/title>/,/<link rel="canonical"[^>]*>/,/<meta name="robots"[^>]*>/,/<main[\s\S]*?<\/main>/,/<script type="application\/ld\+json">[\s\S]*?<\/script>/])

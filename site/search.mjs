@@ -75,7 +75,8 @@ export function pageHead(service, photos, faq) {
 }
 
 export function searchFiles() {
-  const urls = ['', ...services.map(s => s.slug)].map(slug => {
+  const slugs = ['', ...services.map(s => s.slug)];
+  const urls = slugs.map(slug => {
     const photos = cases.filter(p => !slug || slug === p.slug);
     return `  <url>
     <loc>${base + slug}</loc>
@@ -87,10 +88,12 @@ ${photos.map(p => `    <image:image><image:loc>${base + p.file}</image:loc></ima
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join('\n')}
 </urlset>`,
+    'sitemap.txt':slugs.map(slug => base + slug).join('\n'),
     'robots.txt':`User-agent: *
 Allow: /
 
-Sitemap: ${base}sitemap.xml`,
+Sitemap: ${base}sitemap.xml
+Sitemap: ${base}sitemap.txt`,
     'llms.txt':`# ${co.name}
 
 > ${homeDescription}

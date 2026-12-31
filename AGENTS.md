@@ -54,6 +54,7 @@ Cloudflare Pages 프로젝트는 `bisang-jipsuri`다. **직접 업로드 방식�
 - 운영 게시가 승인된 작업은 `git push origin main`으로 올린다. `git status -sb`가 깨끗하고 `git rev-parse HEAD`와 `git ls-remote origin refs/heads/main`의 커밋이 같은지 확인한 뒤 아래 절차로 업로드한다.
 - 게시 오류가 생기면 먼저 원인과 영향을 확인한다. 복구가 승인되면 Cloudflare Pages의 직전 정상 운영 배포로 복구하고 GitHub도 해당 커밋만 `git revert`로 되돌려 동기화한다. 기존 커밋을 지우지 않는다.
 - 홈페이지와 네이버 블로그 주소, 대표 번호, 상호, 사업자 정보, 기존 분야 경로, 검색 소유권 확인 파일 및 메타 태그를 보존한다. Search Console 제출, 광고 설정 변경, 외부 메시지 전송은 게시와 별개다.
+- `site/search.mjs`에서 같은 페이지 목록으로 사진을 포함한 `sitemap.xml`과 대표 주소만 한 줄씩 담은 `sitemap.txt`를 만든다. 두 주소 모두 `robots.txt`에 유지한다. 기존 분야에 사진만 추가할 때는 텍스트 목록이 바뀌지 않는 것이 정상이다. 사례마다 Search Console에 반복 제출하지 않는다.
 
 ## Cloudflare에 실제로 게시하는 순서
 
