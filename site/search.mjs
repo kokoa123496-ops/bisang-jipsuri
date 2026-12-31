@@ -6,7 +6,7 @@ const businessId = base + '#business';
 const siteId = base + '#website';
 const areaServed = co.area.map(name => ({ '@type': 'Place', name }));
 export const homeTitle = '비상집수리 | 서울, 경기, 인천 욕실 안전바 설치와 주방 집수리';
-export const homeDescription = '서울, 경기, 인천으로 출장 가는 비상집수리입니다. 욕실 안전바 설치, 주방 후드와 싱크볼 교체, 문턱 제거, 계단 손잡이, 데크 수리, 볼라드 보수 사례를 보고 사진으로 견적을 문의하세요.';
+export const homeDescription = '서울, 경기, 인천으로 출장 가는 비상집수리입니다. 욕실 안전바 설치, 주방 후드와 싱크볼 교체, 문턱 제거, 계단 손잡이, 액자레일 설치, 데크 수리, 볼라드 보수 사례를 보고 사진으로 견적을 문의하세요.';
 
 const business = {
   '@type':'HomeAndConstructionBusiness', '@id':businessId, name:co.name,

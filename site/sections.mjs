@@ -110,7 +110,7 @@ function card(p,detail,index) {
 }
 
 export function gallery(s, projects) {
-  const filter = [['all','전체'],['safety','안전과 이동'],['kitchen','주방 설비'],['outside','실외 시설']];
+  const filter = [['all','전체'],['safety','안전과 이동'],['kitchen','주방 설비'],['outside','실외 시설'],['interior','실내 설치']];
   return `<section class="wrap block gallery ${s?'full':''}" id="cases">
     <div class="section-head"><h2>${s?'지역별 시공 사례':'시공 사례'}</h2>
     ${s ? `<a class="more-link" href="/#cases">전체 사례 보기 ${icon('arrow')}</a>` :

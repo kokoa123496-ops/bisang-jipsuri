@@ -46,6 +46,13 @@ const drawings = {
   bollard: `<path d="M7 55h50"/><path d="M35 51V19a7 7 0 0 1 14 0v32" fill="#e3ebf0"/><path d="M35 24h14v6H35z" fill="#ff9155"/>
     <path d="M17 51V15a8 8 0 0 1 16 0v36" fill="white"/><path d="M17 20h16v7H17zM17 33h16v7H17z" fill="#ff9155"/>
     <rect x="29" y="50" width="24" height="5" rx="2" fill="#e3ebf0"/><rect x="13" y="49" width="24" height="6" rx="2" fill="#e3ebf0"/>`,
+  'picture-rail': `<path d="M5 12h54"/><rect x="9" y="14" width="46" height="5" rx="2" fill="#ff9155"/>
+    <path d="M20 19v12m24-12v12"/>
+    <circle cx="20" cy="21" r="2.1" fill="white" stroke-width="1.8"/><circle cx="44" cy="21" r="2.1" fill="white" stroke-width="1.8"/>
+    <rect x="12" y="31" width="40" height="25" rx="2" fill="white"/>
+    <rect x="17" y="36" width="30" height="15" rx="1" fill="#e3ebf0" stroke-width="1.6"/>
+    <circle cx="41.5" cy="40.5" r="2.6" fill="#ff9155" stroke="none"/>
+    <path d="M19 49l6-5 5 4 7-7 6 8" stroke="#f46b27" stroke-width="2.1"/>`,
 };
 
 export function drawing(slug) {
